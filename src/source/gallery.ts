@@ -99,7 +99,7 @@ const getStreamUrlFromVideoFilename = ({ assetHostname, videoFilename }: GetStre
 	return `https://streaming.${assetHostname}/videos/${videoFilename}`;
 };
 
-export const GalleryInfoFileSchema = z.object({
+export const GalleryInfoFileSchema = z.strictObject({
 	hash: z.string(),
 	height: z.number(),
 	width: z.number(),
@@ -111,11 +111,12 @@ export const GalleryInfoFileSchema = z.object({
 });
 export type GalleryInfoFile = z.infer<typeof GalleryInfoFileSchema>;
 
-export const GalleryInfoSchema = z.object({
+export const GalleryInfoSchema = z.strictObject({
 	language_localname: z.string().optional(),
 	language_url: z.string().optional(),
 	japanese_title: z.string().optional(),
 	id: z.number().or(z.string().transform((val) => Number(val))),
+	nhentaigalleryid: z.number().optional(),
 	title: z.string(),
 	language: z.string().optional(),
 	galleryurl: z.string(),
@@ -128,7 +129,7 @@ export const GalleryInfoSchema = z.object({
 	files: z.array(GalleryInfoFileSchema),
 	scene_indexes: z.array(z.number()),
 	languages: z.array(
-		z.object({
+		z.strictObject({
 			galleryid: z.number().or(z.string().transform((val) => Number(val))),
 			language_localname: z.string(),
 			url: z.string(),
@@ -136,12 +137,12 @@ export const GalleryInfoSchema = z.object({
 		}),
 	),
 	related: z.array(z.number().or(z.string().transform((val) => Number(val)))).optional(),
-	artists: z.array(z.object({ artist: z.string(), url: z.string() })).optional(),
-	parodys: z.array(z.object({ parody: z.string(), url: z.string() })).optional(),
-	characters: z.array(z.object({ character: z.string(), url: z.string() })).optional(),
+	artists: z.array(z.strictObject({ artist: z.string(), url: z.string() })).optional(),
+	parodys: z.array(z.strictObject({ parody: z.string(), url: z.string() })).optional(),
+	characters: z.array(z.strictObject({ character: z.string(), url: z.string() })).optional(),
 	tags: z
 		.array(
-			z.object({
+			z.strictObject({
 				url: z.string(),
 				tag: z.string(),
 				male: z.union([z.literal("1"), z.literal(""), z.literal(1), z.undefined()]).transform((x) => Boolean(Number(x))),
@@ -151,7 +152,7 @@ export const GalleryInfoSchema = z.object({
 		.optional(),
 	groups: z
 		.array(
-			z.object({
+			z.strictObject({
 				group: z.string(),
 				url: z.string(),
 			}),
