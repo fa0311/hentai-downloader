@@ -99,7 +99,7 @@ const getStreamUrlFromVideoFilename = ({ assetHostname, videoFilename }: GetStre
 	return `https://streaming.${assetHostname}/videos/${videoFilename}`;
 };
 
-export const GalleryInfoFileSchema = z.strictObject({
+export const GalleryInfoFileSchema = z.object({
 	hash: z.string(),
 	height: z.number(),
 	width: z.number(),
@@ -111,7 +111,7 @@ export const GalleryInfoFileSchema = z.strictObject({
 });
 export type GalleryInfoFile = z.infer<typeof GalleryInfoFileSchema>;
 
-export const GalleryInfoSchema = z.strictObject({
+export const GalleryInfoSchema = z.object({
 	language_localname: z.string().optional(),
 	language_url: z.string().optional(),
 	japanese_title: z.string().optional(),
@@ -128,7 +128,7 @@ export const GalleryInfoSchema = z.strictObject({
 	files: z.array(GalleryInfoFileSchema),
 	scene_indexes: z.array(z.number()),
 	languages: z.array(
-		z.strictObject({
+		z.object({
 			galleryid: z.number().or(z.string().transform((val) => Number(val))),
 			language_localname: z.string(),
 			url: z.string(),
@@ -136,12 +136,12 @@ export const GalleryInfoSchema = z.strictObject({
 		}),
 	),
 	related: z.array(z.number().or(z.string().transform((val) => Number(val)))).optional(),
-	artists: z.array(z.strictObject({ artist: z.string(), url: z.string() })).optional(),
-	parodys: z.array(z.strictObject({ parody: z.string(), url: z.string() })).optional(),
-	characters: z.array(z.strictObject({ character: z.string(), url: z.string() })).optional(),
+	artists: z.array(z.object({ artist: z.string(), url: z.string() })).optional(),
+	parodys: z.array(z.object({ parody: z.string(), url: z.string() })).optional(),
+	characters: z.array(z.object({ character: z.string(), url: z.string() })).optional(),
 	tags: z
 		.array(
-			z.strictObject({
+			z.object({
 				url: z.string(),
 				tag: z.string(),
 				male: z.union([z.literal("1"), z.literal(""), z.literal(1), z.undefined()]).transform((x) => Boolean(Number(x))),
@@ -151,7 +151,7 @@ export const GalleryInfoSchema = z.strictObject({
 		.optional(),
 	groups: z
 		.array(
-			z.strictObject({
+			z.object({
 				group: z.string(),
 				url: z.string(),
 			}),
